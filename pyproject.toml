@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proyectosaas"
+version = "0.1.0"
+description = "Base segura y verificable para la plataforma SaaS Prisma365"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "bandit>=1.7.10",
+  "jsonschema>=4.23",
+  "mypy>=1.11",
+  "pip-audit>=2.7",
+  "pytest>=8.3",
+  "ruff>=0.6",
+  "types-jsonschema>=4.23",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*", "tools*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["app", "tools", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["app", "tools/gates"]
+warn_unreachable = true

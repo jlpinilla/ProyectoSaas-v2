@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "phase": "P01",
+  "commit": null,
+  "items": [
+    {
+      "id": "P01-INHERITED-GATE-BLOCK",
+      "classification": "blocking",
+      "status": "open",
+      "description": "P00 no tiene protección efectiva de main ni atestación CI; se conserva como bloqueo heredado.",
+      "evidence": [
+        "../P00/manifest.json",
+        "../P00/evidence/phase-exception.json"
+      ]
+    },
+    {
+      "id": "P01-CHARACTERIZATION",
+      "classification": "blocking",
+      "status": "open",
+      "description": "Faltan pruebas de caracterización para el primer módulo de dominio que se seleccione para extracción.",
+      "evidence": []
+    },
+    {
+      "id": "P01-SOURCE-PORTING",
+      "classification": "out_of_scope",
+      "status": "accepted",
+      "description": "No se ha portado código del donante; el inventario documenta candidatos y condiciones de reutilización.",
+      "evidence": [
+        "inventory.md",
+        "../../reuse-map.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "phase": "P00",
+  "commit": null,
+  "baseline": {
+    "inherited_application_code": 0,
+    "donor_code_copied": false
+  },
+  "items": [
+    {
+      "id": "P00-REMOTE-CI-ATTESTATION",
+      "classification": "blocking",
+      "status": "open",
+      "description": "Ejecutar CI y descargar/validar atestación firmada del commit y rama exactos del remoto privado ya creado.",
+      "evidence": []
+    },
+    {
+      "id": "P00-BRANCH-PROTECTION",
+      "classification": "blocking",
+      "status": "open",
+      "description": "Configurar y exportar evidencia real de protección de rama con PR obligatorio, checks requeridos y sin bypass.",
+      "evidence": []
+    },
+    {
+      "id": "P00-SOURCE-PORTING-AUDIT",
+      "classification": "out_of_scope",
+      "status": "accepted",
+      "description": "No se ha portado código del Prisma365 donante; cualquier deuda del producto original queda fuera del baseline SaaS hasta evaluar cada reutilización.",
+      "evidence": [
+        "docs/reuse-map.md",
+        "docs/architecture/saas-foundation.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manifiesto de gate de fase",
+  "type": "object",
+  "required": ["schema_version", "phase", "status", "commit", "branch", "created_at_utc", "evidence"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "phase": {"type": "string", "pattern": "^P[0-9]{2,}$"},
+    "status": {"enum": ["PASS", "BLOCKED"]},
+    "commit": {"type": ["string", "null"], "pattern": "^[0-9a-f]{40,64}$"},
+    "branch": {"type": ["string", "null"]},
+    "repository": {"type": ["string", "null"]},
+    "protected_branch": {"type": "string"},
+    "created_at_utc": {"type": ["string", "null"], "format": "date-time"},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "path", "sha256"],
+        "properties": {
+          "kind": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "ci_attestation": {"type": ["string", "null"]},
+    "blockers": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

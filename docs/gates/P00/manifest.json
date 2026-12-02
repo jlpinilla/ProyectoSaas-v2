@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "phase": "P00",
+  "status": "BLOCKED",
+  "commit": null,
+  "branch": "main",
+  "repository": "jlpinilla/ProyectoSaaS",
+  "protected_branch": "main",
+  "created_at_utc": null,
+  "evidence": [],
+  "ci_attestation": null,
+  "blockers": [
+    "El remoto privado existe, pero falta una ejecución CI satisfactoria con atestación para el commit publicado.",
+    "La protección de rama aún no puede configurarse ni verificarse en GitHub."
+  ]
+}
