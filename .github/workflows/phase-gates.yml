@@ -94,7 +94,7 @@ jobs:
         run: mkdir -p docs/gates/P00/evidence
 
       - name: Download security evidence
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: P00-security-evidence
           path: docs/gates/P00/evidence
@@ -186,7 +186,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Download gate evidence
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: P00-gate-evidence
           path: docs/gates/P00
