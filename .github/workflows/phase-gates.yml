@@ -54,7 +54,7 @@ jobs:
 
       - name: Upload security evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: P00-security-evidence
           path: docs/gates/P00/evidence/
@@ -165,7 +165,7 @@ jobs:
 
       - name: Upload gate evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: P00-gate-evidence
           path: docs/gates/P00/
@@ -216,7 +216,7 @@ jobs:
           python tools/gates/verify_gate.py --phase P00 --strict --require-ci-attestation
 
       - name: Upload signed gate result
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: P00-gate-pass
           path: docs/gates/P00/
